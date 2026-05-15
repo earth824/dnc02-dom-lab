@@ -1,13 +1,13 @@
 // ─── Lab 06: Forms & Input ────────────────────────────────────────────────────
 
-const form = document.getElementById("signup-form");
-const nameInput = document.getElementById("name-input");
-const nameCount = document.getElementById("name-count");
-const emailInput = document.getElementById("email-input");
-const emailHint = document.getElementById("email-hint");
-const passwordInput = document.getElementById("password-input");
-const passwordHint = document.getElementById("password-hint");
-const successBanner = document.getElementById("success-banner");
+const form = document.getElementById('signup-form');
+const nameInput = document.getElementById('name-input');
+const nameCount = document.getElementById('name-count');
+const emailInput = document.getElementById('email-input');
+const emailHint = document.getElementById('email-hint');
+const passwordInput = document.getElementById('password-input');
+const passwordHint = document.getElementById('password-hint');
+const successBanner = document.getElementById('success-banner');
 
 // TASK 1: Add an 'input' listener to nameInput.
 //         Update nameCount to show "<length> / 30 characters" on every keystroke.

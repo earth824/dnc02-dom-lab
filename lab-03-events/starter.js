@@ -1,9 +1,9 @@
 // ─── Lab 03: Events ───────────────────────────────────────────────────────────
 
 // Grab the elements you will need
-const container = document.getElementById("swatch-container");
-const preview = document.getElementById("preview-box");
-const tooltip = document.getElementById("tooltip");
+const container = document.getElementById('swatch-container');
+const preview = document.getElementById('preview-box');
+const tooltip = document.getElementById('tooltip');
 
 // TASK 1: Add a single 'click' listener on #swatch-container (event delegation).
 //         When a .swatch is clicked, set preview's background to e.target.dataset.color
