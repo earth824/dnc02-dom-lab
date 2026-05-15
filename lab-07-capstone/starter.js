@@ -1,11 +1,11 @@
 // ─── Lab 07: Capstone — Mini Notes App ────────────────────────────────────────
 // This is your final challenge. Build each feature step by step.
 
-const grid = document.getElementById("notes-grid");
-const noteInput = document.getElementById("note-input");
-const addBtn = document.getElementById("add-note-btn");
-const searchInput = document.getElementById("search-input");
-const emptyState = document.getElementById("empty-state");
+const grid = document.getElementById('notes-grid');
+const noteInput = document.getElementById('note-input');
+const addBtn = document.getElementById('add-note-btn');
+const searchInput = document.getElementById('search-input');
+const emptyState = document.getElementById('empty-state');
 
 // Helper: show/hide the empty-state message based on how many cards exist
 function updateEmptyState() {

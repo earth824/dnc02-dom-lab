@@ -1,16 +1,16 @@
 // ─── Lab 05: Removing Elements ────────────────────────────────────────────────
 
-const list = document.getElementById("shopping-list");
-const input = document.getElementById("item-input");
-const addBtn = document.getElementById("add-btn");
-const clearAllBtn = document.getElementById("clear-all-btn");
-const filterInput = document.getElementById("filter-input");
-const removeKwBtn = document.getElementById("remove-keyword-btn");
+const list = document.getElementById('shopping-list');
+const input = document.getElementById('item-input');
+const addBtn = document.getElementById('add-btn');
+const clearAllBtn = document.getElementById('clear-all-btn');
+const filterInput = document.getElementById('filter-input');
+const removeKwBtn = document.getElementById('remove-keyword-btn');
 
 // Helper: create an <li> with the given text and a delete button, then append it
 function createItem(text) {
-  const li = document.createElement("li");
-  const span = document.createElement("span");
+  const li = document.createElement('li');
+  const span = document.createElement('span');
   span.textContent = text;
   li.appendChild(span);
 
@@ -21,11 +21,11 @@ function createItem(text) {
 }
 
 // Wire the Add button to call createItem, then clear + focus the input
-addBtn.addEventListener("click", () => {
+addBtn.addEventListener('click', () => {
   const text = input.value.trim();
   if (!text) return;
   createItem(text);
-  input.value = "";
+  input.value = '';
   input.focus();
 });
 

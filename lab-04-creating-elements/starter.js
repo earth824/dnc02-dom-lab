@@ -1,8 +1,8 @@
 // ─── Lab 04: Creating Elements ────────────────────────────────────────────────
 
-const list = document.getElementById("shopping-list");
-const input = document.getElementById("item-input");
-const btn = document.getElementById("add-btn");
+const list = document.getElementById('shopping-list');
+const input = document.getElementById('item-input');
+const btn = document.getElementById('add-btn');
 
 // TASK 1: Create an <li> with textContent "🥛 Milk" and append it to #shopping-list
 // TODO: your code here

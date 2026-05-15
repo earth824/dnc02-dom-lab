@@ -146,11 +146,11 @@
 
     <script>
       const progress = JSON.parse(
-        localStorage.getItem("dom-lab-progress") || "{}",
+        localStorage.getItem('dom-lab-progress') || '{}'
       );
       for (const [lab, done] of Object.entries(progress)) {
         if (done)
-          document.getElementById("card-" + lab)?.classList.add("completed");
+          document.getElementById('card-' + lab)?.classList.add('completed');
       }
     </script>
   </body>

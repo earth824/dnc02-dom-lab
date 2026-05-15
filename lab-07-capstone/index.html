@@ -207,22 +207,22 @@
     <script>
       function markComplete() {
         const progress = JSON.parse(
-          localStorage.getItem("dom-lab-progress") || "{}",
+          localStorage.getItem('dom-lab-progress') || '{}'
         );
-        progress["07"] = true;
-        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
-        const btn = document.getElementById("btn-complete");
-        btn.textContent = "✓ Completed";
-        btn.classList.add("done");
+        progress['07'] = true;
+        localStorage.setItem('dom-lab-progress', JSON.stringify(progress));
+        const btn = document.getElementById('btn-complete');
+        btn.textContent = '✓ Completed';
+        btn.classList.add('done');
         btn.disabled = true;
       }
       const saved = JSON.parse(
-        localStorage.getItem("dom-lab-progress") || "{}",
+        localStorage.getItem('dom-lab-progress') || '{}'
       );
-      if (saved["07"]) {
-        const btn = document.getElementById("btn-complete");
-        btn.textContent = "✓ Completed";
-        btn.classList.add("done");
+      if (saved['07']) {
+        const btn = document.getElementById('btn-complete');
+        btn.textContent = '✓ Completed';
+        btn.classList.add('done');
         btn.disabled = true;
       }
     </script>

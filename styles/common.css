@@ -120,7 +120,7 @@ pre {
   line-height: 1.6;
 }
 code {
-  font-family: "Cascadia Code", "Fira Code", "Courier New", monospace;
+  font-family: 'Cascadia Code', 'Fira Code', 'Courier New', monospace;
 }
 p > code,
 li > code {
@@ -189,7 +189,7 @@ details summary {
   user-select: none;
 }
 details summary::before {
-  content: "▶";
+  content: '▶';
   font-size: 0.7rem;
   transition: transform 0.2s;
 }
