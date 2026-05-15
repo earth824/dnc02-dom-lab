@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 07 — Capstone: Notes App</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      .app-bar {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+      #note-input {
+        flex: 1;
+        min-width: 0;
+        padding: 0.55rem 0.75rem;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+      }
+      #note-input:focus {
+        outline: 2px solid var(--primary);
+        border-color: transparent;
+      }
+      #add-note-btn {
+        padding: 0.55rem 1.1rem;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #add-note-btn:hover {
+        opacity: 0.88;
+      }
+      #search-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        margin-bottom: 0.75rem;
+      }
+      #search-input:focus {
+        outline: 2px solid var(--primary);
+        border-color: transparent;
+      }
+      #notes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 0.75rem;
+      }
+      .note-card {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: var(--radius);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        min-height: 100px;
+      }
+      .note-card.hidden {
+        display: none;
+      }
+      .note-text {
+        flex: 1;
+        font-size: 0.925rem;
+        word-break: break-word;
+        white-space: pre-wrap;
+        cursor: pointer;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 2px 4px;
+        outline: none;
+      }
+      .note-text:focus {
+        border-color: var(--primary);
+        background: #fff;
+      }
+      .note-footer {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .note-delete {
+        background: none;
+        border: none;
+        color: var(--danger);
+        cursor: pointer;
+        font-size: 0.85rem;
+        opacity: 0.7;
+        padding: 0;
+      }
+      .note-delete:hover {
+        opacity: 1;
+      }
+      #empty-state {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        padding: 2rem 0;
+        display: none;
+      }
+      .save-hint {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-align: right;
+        margin-top: -0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 07 — Capstone: Notes App</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CHALLENGE (no concept panel — this is the capstone) -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge — Build a Mini Notes App</div>
+        <div class="panel-body">
+          <p
+            style="
+              margin-bottom: 0.75rem;
+              color: var(--text-muted);
+              font-size: 0.875rem;
+            "
+          >
+            This lab combines everything from Labs 01–06. Build each feature one
+            step at a time.
+          </p>
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> <strong>Add a note:</strong> When
+              the <em>Add Note</em> button is clicked, create a new note card
+              and append it to <code>#notes-grid</code>. Show the empty state
+              message when the grid is empty.
+            </li>
+            <li>
+              <span class="task-num">2</span>
+              <strong>Delete a note:</strong> Each card has a "Delete" button —
+              clicking it removes that card from the grid.
+            </li>
+            <li>
+              <span class="task-num">3</span> <strong>Edit a note:</strong> The
+              note text inside each card has
+              <code>contenteditable="true"</code> — no extra code needed! But
+              listen for the <code>blur</code> event on the text element and
+              save the updated text to <code>localStorage</code>.
+            </li>
+            <li>
+              <span class="task-num">4</span> <strong>Search notes:</strong> As
+              the user types in <code>#search-input</code>, hide any card whose
+              text does NOT contain the search term (add/remove class
+              <code>hidden</code>).
+            </li>
+            <li>
+              <span class="task-num">5</span>
+              <strong>Persist to localStorage (stretch):</strong> Save all notes
+              as a JSON array on every change. On page load, read from
+              <code>localStorage</code> and recreate the cards.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Your Notes App</div>
+        <div class="panel-body">
+          <div class="app-bar">
+            <input type="text" id="note-input" placeholder="Type a note..." />
+            <button id="add-note-btn">Add Note</button>
+          </div>
+          <input type="text" id="search-input" placeholder="Search notes..." />
+          <p class="save-hint">Click a note to edit it.</p>
+          <div id="notes-grid"></div>
+          <div id="empty-state">No notes yet. Add one above!</div>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            Build a <code>createNoteCard(text)</code> helper function that
+            creates and returns a complete card element — then both the "Add"
+            handler and the localStorage loader can reuse it. For the search,
+            listen on the <code>input</code> event of
+            <code>#search-input</code> and loop over all
+            <code>.note-card</code> elements each time.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>const grid       = document.getElementById('notes-grid')
+const noteInput  = document.getElementById('note-input')
+const addBtn     = document.getElementById('add-note-btn')
+const searchInput = document.getElementById('search-input')
+const emptyState = document.getElementById('empty-state')
+
+function saveNotes() {
+  const texts = [...grid.querySelectorAll('.note-text')].map(el => el.textContent)
+  localStorage.setItem('dom-lab-notes', JSON.stringify(texts))
+}
+
+function updateEmptyState() {
+  emptyState.style.display = grid.children.length === 0 ? 'block' : 'none'
+}
+
+function createNoteCard(text) {
+  const card = document.createElement('div')
+  card.className = 'note-card'
+
+  // Editable text — Task 3
+  const noteText = document.createElement('div')
+  noteText.className = 'note-text'
+  noteText.contentEditable = 'true'
+  noteText.textContent = text
+  noteText.addEventListener('blur', saveNotes)
+
+  // Delete button — Task 2
+  const footer = document.createElement('div')
+  footer.className = 'note-footer'
+  const deleteBtn = document.createElement('button')
+  deleteBtn.className = 'note-delete'
+  deleteBtn.textContent = 'Delete'
+  deleteBtn.addEventListener('click', () => {
+    card.remove()
+    saveNotes()
+    updateEmptyState()
+  })
+
+  footer.appendChild(deleteBtn)
+  card.appendChild(noteText)
+  card.appendChild(footer)
+  return card
+}
+
+// Task 1 — add note
+addBtn.addEventListener('click', () => {
+  const text = noteInput.value.trim()
+  if (!text) return
+  grid.appendChild(createNoteCard(text))
+  noteInput.value = ''
+  noteInput.focus()
+  saveNotes()
+  updateEmptyState()
+})
+
+// Task 4 — search
+searchInput.addEventListener('input', () => {
+  const term = searchInput.value.toLowerCase()
+  for (const card of grid.querySelectorAll('.note-card')) {
+    const match = card.querySelector('.note-text').textContent.toLowerCase().includes(term)
+    card.classList.toggle('hidden', !match)
+  }
+})
+
+// Task 5 — load from localStorage
+const saved = JSON.parse(localStorage.getItem('dom-lab-notes') || '[]')
+for (const text of saved) grid.appendChild(createNoteCard(text))
+updateEmptyState()
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem("dom-lab-progress") || "{}",
+        );
+        progress["07"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      if (saved["07"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>

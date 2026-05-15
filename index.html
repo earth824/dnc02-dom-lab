@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Lab — Hub</title>
+    <link rel="stylesheet" href="styles/common.css" />
+  </head>
+  <body>
+    <div class="hub-header">
+      <h1>DOM Lab</h1>
+      <p>
+        Beginner exercises for learning browser DOM manipulation — vanilla HTML,
+        CSS &amp; JavaScript.
+      </p>
+    </div>
+
+    <div class="lab-grid">
+      <a
+        class="lab-card"
+        href="lab-01-selecting-elements/index.html"
+        id="card-01"
+      >
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 01</span>
+        <h2>Selecting Elements</h2>
+        <p>
+          Learn to target elements using <code>querySelector</code>,
+          <code>getElementById</code>, and <code>querySelectorAll</code>.
+        </p>
+        <div class="tag-row">
+          <span class="tag">querySelector</span>
+          <span class="tag">getElementById</span>
+          <span class="tag">classList</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a
+        class="lab-card"
+        href="lab-02-modifying-content/index.html"
+        id="card-02"
+      >
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 02</span>
+        <h2>Modifying Content &amp; Style</h2>
+        <p>
+          Change text, HTML, CSS classes, and inline styles on a live Profile
+          Card.
+        </p>
+        <div class="tag-row">
+          <span class="tag">textContent</span>
+          <span class="tag">innerHTML</span>
+          <span class="tag">classList</span>
+          <span class="tag">style</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a class="lab-card" href="lab-03-events/index.html" id="card-03">
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 03</span>
+        <h2>Events</h2>
+        <p>
+          Build a Color Mixer using click, mouseover, keydown, and event
+          delegation.
+        </p>
+        <div class="tag-row">
+          <span class="tag">addEventListener</span>
+          <span class="tag">event.target</span>
+          <span class="tag">delegation</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a
+        class="lab-card"
+        href="lab-04-creating-elements/index.html"
+        id="card-04"
+      >
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 04</span>
+        <h2>Creating Elements</h2>
+        <p>
+          Dynamically build a Shopping List by creating and inserting new DOM
+          nodes.
+        </p>
+        <div class="tag-row">
+          <span class="tag">createElement</span>
+          <span class="tag">appendChild</span>
+          <span class="tag">prepend</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a
+        class="lab-card"
+        href="lab-05-removing-elements/index.html"
+        id="card-05"
+      >
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 05</span>
+        <h2>Removing Elements</h2>
+        <p>
+          Add delete buttons and a "Clear All" to the Shopping List to remove
+          nodes.
+        </p>
+        <div class="tag-row">
+          <span class="tag">remove()</span>
+          <span class="tag">removeChild</span>
+          <span class="tag">innerHTML</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a class="lab-card" href="lab-06-forms/index.html" id="card-06">
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 06</span>
+        <h2>Forms &amp; Input</h2>
+        <p>
+          Handle form submission, live validation, and user input on a Sign-Up
+          form.
+        </p>
+        <div class="tag-row">
+          <span class="tag">input event</span>
+          <span class="tag">submit event</span>
+          <span class="tag">preventDefault</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+
+      <a class="lab-card" href="lab-07-capstone/index.html" id="card-07">
+        <span class="checkmark">&#10003;</span>
+        <span class="lab-num">Lab 07</span>
+        <h2>Capstone: Notes App</h2>
+        <p>
+          Build a full Mini Notes App combining all DOM skills from labs 01–06.
+        </p>
+        <div class="tag-row">
+          <span class="tag">all skills</span>
+          <span class="tag">localStorage</span>
+        </div>
+        <span class="btn-start">Start Lab →</span>
+      </a>
+    </div>
+
+    <script>
+      const progress = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      for (const [lab, done] of Object.entries(progress)) {
+        if (done)
+          document.getElementById("card-" + lab)?.classList.add("completed");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 01 — Selecting Elements</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      #hero-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .card-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.75rem;
+      }
+      .card {
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        min-width: 100px;
+        text-align: center;
+        font-weight: 500;
+      }
+      .btn-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .btn-row button {
+        padding: 0.4rem 0.9rem;
+        border: 2px solid var(--primary);
+        background: var(--surface);
+        color: var(--primary);
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .selected {
+        background: var(--primary) !important;
+        color: #fff !important;
+        border-color: var(--primary) !important;
+      }
+      #status-bar {
+        margin-top: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--surface-2);
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        min-height: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 01 — Selecting Elements</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CONCEPT -->
+      <section class="panel concept">
+        <div class="panel-header">Concept</div>
+        <div class="panel-body">
+          <p>
+            The DOM is a tree of objects representing an HTML page. JavaScript
+            can find any element using selector methods:
+          </p>
+          <pre><code>// By CSS selector (returns the first match)
+const el = document.querySelector('#my-id')
+const el = document.querySelector('.my-class')
+const el = document.querySelector('ul li:first-child')
+
+// By ID (fast, returns one element)
+const el = document.getElementById('my-id')
+
+// All matching elements (returns NodeList)
+const items = document.querySelectorAll('.card')
+console.log(items.length)   // number of matches
+
+// On a found element, search inside it
+const child = el.querySelector('p')
+</code></pre>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge</div>
+        <div class="panel-body">
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> Select the element with id
+              <code>hero-title</code> and change its color to
+              <code>royalblue</code>.
+            </li>
+            <li>
+              <span class="task-num">2</span> Select all elements with class
+              <code>card</code> and log how many there are to the console.
+            </li>
+            <li>
+              <span class="task-num">3</span> Select the <strong>first</strong>
+              <code>&lt;p&gt;</code> inside <code>.content</code> using a single
+              <code>querySelector</code> call and underline its text.
+            </li>
+            <li>
+              <span class="task-num">4</span> Select all
+              <code>&lt;button&gt;</code> elements and add the class
+              <code>selected</code> to each one.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Playground</div>
+        <div class="panel-body">
+          <div id="hero-title">Welcome to DOM Lab!</div>
+          <div class="content">
+            <p>The DOM lets you find and change any part of a web page.</p>
+            <p>
+              Each element is an object with properties you can read and set.
+            </p>
+          </div>
+          <div class="card-row">
+            <div class="card">Alpha</div>
+            <div class="card">Beta</div>
+            <div class="card">Gamma</div>
+          </div>
+          <div class="btn-row">
+            <button>Button A</button>
+            <button>Button B</button>
+            <button>Button C</button>
+          </div>
+          <div id="status-bar">
+            Open the browser console (F12) to see logged output.
+          </div>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            For Task 2, <code>querySelectorAll</code> returns a NodeList — use
+            <code>.length</code> to count it. For Task 4, use a
+            <code>for...of</code> loop over the NodeList and call
+            <code>element.classList.add('selected')</code> on each.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>// Task 1
+const title = document.getElementById('hero-title')
+title.style.color = 'royalblue'
+
+// Task 2
+const cards = document.querySelectorAll('.card')
+console.log('Card count:', cards.length)
+
+// Task 3
+const firstPara = document.querySelector('.content p')
+firstPara.style.textDecoration = 'underline'
+
+// Task 4
+const buttons = document.querySelectorAll('button')
+for (const btn of buttons) {
+  btn.classList.add('selected')
+}
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem('dom-lab-progress') || '{}'
+        );
+        progress['01'] = true;
+        localStorage.setItem('dom-lab-progress', JSON.stringify(progress));
+        const btn = document.getElementById('btn-complete');
+        btn.textContent = '✓ Completed';
+        btn.classList.add('done');
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem('dom-lab-progress') || '{}'
+      );
+      if (saved['01']) {
+        const btn = document.getElementById('btn-complete');
+        btn.textContent = '✓ Completed';
+        btn.classList.add('done');
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>

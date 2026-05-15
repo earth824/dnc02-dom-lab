@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 03 — Events</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      #preview-box {
+        width: 100%;
+        height: 120px;
+        border-radius: var(--radius);
+        border: 2px solid var(--border);
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: var(--text-muted);
+        transition: background 0.25s;
+      }
+      #swatch-container {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-top: 0.75rem;
+      }
+      .swatch {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition:
+          transform 0.15s,
+          border-color 0.15s;
+      }
+      .swatch:hover {
+        transform: scale(1.15);
+        border-color: var(--text);
+      }
+      #tooltip {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        min-height: 1.2rem;
+      }
+      #reset-hint {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 03 — Events</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CONCEPT -->
+      <section class="panel concept">
+        <div class="panel-header">Concept</div>
+        <div class="panel-body">
+          <p>
+            Elements fire <strong>events</strong> when the user interacts with
+            them. You can react to events with <code>addEventListener</code>:
+          </p>
+          <pre><code>// Basic pattern
+element.addEventListener('eventName', function(event) {
+  // do something
+})
+
+// Arrow function shorthand
+element.addEventListener('click', (e) => {
+  console.log('clicked!', e.target)
+})
+
+// Common event names
+// 'click'       — mouse click
+// 'mouseover'   — mouse enters element
+// 'mouseout'    — mouse leaves element
+// 'keydown'     — any key pressed (on document)
+// 'input'       — text field value changed
+// 'submit'      — form submitted
+
+// Event delegation — one listener handles many children
+parent.addEventListener('click', (e) => {
+  if (e.target.classList.contains('item')) {
+    // handle the specific child that was clicked
+  }
+})
+</code></pre>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge</div>
+        <div class="panel-body">
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> Use
+              <strong>event delegation</strong> — add a single
+              <code>click</code> listener on <code>#swatch-container</code>.
+              When a <code>.swatch</code> is clicked, set
+              <code>#preview-box</code>'s background to the swatch's
+              <code>dataset.color</code>. Remove the placeholder text.
+            </li>
+            <li>
+              <span class="task-num">2</span> Still using the container, add a
+              <code>mouseover</code> listener. When the mouse enters a
+              <code>.swatch</code>, show its <code>dataset.color</code> in
+              <code>#tooltip</code>.
+            </li>
+            <li>
+              <span class="task-num">3</span> Add a
+              <code>keydown</code> listener on <code>document</code>. When the
+              user presses the <kbd>r</kbd> key, reset the preview box
+              background to <code>white</code> and clear the tooltip.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Playground</div>
+        <div class="panel-body">
+          <div id="preview-box">Click a color swatch below</div>
+          <div id="swatch-container">
+            <div
+              class="swatch"
+              data-color="#ef4444"
+              style="background: #ef4444"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#f97316"
+              style="background: #f97316"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#eab308"
+              style="background: #eab308"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#22c55e"
+              style="background: #22c55e"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#3b82f6"
+              style="background: #3b82f6"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#8b5cf6"
+              style="background: #8b5cf6"
+            ></div>
+            <div
+              class="swatch"
+              data-color="#ec4899"
+              style="background: #ec4899"
+            ></div>
+          </div>
+          <div id="tooltip">Hover a swatch to see its hex code</div>
+          <div id="reset-hint">Press <kbd>r</kbd> to reset the preview.</div>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            Inside a delegated listener, check
+            <code>e.target.classList.contains('swatch')</code> before acting —
+            the user might click padding or the container itself. Access the
+            color with <code>e.target.dataset.color</code>. For the keyboard
+            listener use <code>e.key === 'r'</code>.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>const container = document.getElementById('swatch-container')
+const preview   = document.getElementById('preview-box')
+const tooltip   = document.getElementById('tooltip')
+
+// Task 1 — delegated click
+container.addEventListener('click', (e) => {
+  if (!e.target.classList.contains('swatch')) return
+  preview.style.background = e.target.dataset.color
+  preview.textContent = ''
+})
+
+// Task 2 — delegated mouseover
+container.addEventListener('mouseover', (e) => {
+  if (!e.target.classList.contains('swatch')) return
+  tooltip.textContent = e.target.dataset.color
+})
+
+// Task 3 — keyboard reset
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'r') return
+  preview.style.background = 'white'
+  preview.textContent = 'Click a color swatch below'
+  tooltip.textContent = 'Hover a swatch to see its hex code'
+})
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem("dom-lab-progress") || "{}",
+        );
+        progress["03"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      if (saved["03"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>

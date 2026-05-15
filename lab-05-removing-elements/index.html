@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 05 — Removing Elements</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      .input-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+      #item-input {
+        flex: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+      }
+      #item-input:focus {
+        outline: 2px solid var(--primary);
+        border-color: transparent;
+      }
+      #add-btn {
+        padding: 0.5rem 1rem;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #add-btn:hover {
+        opacity: 0.88;
+      }
+      .toolbar {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      #filter-input {
+        padding: 0.4rem 0.7rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        flex: 1;
+        min-width: 140px;
+      }
+      #clear-all-btn,
+      #remove-keyword-btn {
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.875rem;
+      }
+      #clear-all-btn {
+        background: var(--danger);
+        color: #fff;
+      }
+      #remove-keyword-btn {
+        background: var(--warning);
+        color: #fff;
+      }
+      #clear-all-btn:hover,
+      #remove-keyword-btn:hover {
+        opacity: 0.88;
+      }
+      #shopping-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-height: 40px;
+      }
+      #shopping-list li {
+        padding: 0.55rem 1rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .delete-btn {
+        background: none;
+        border: none;
+        color: var(--danger);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0 0.25rem;
+        opacity: 0.7;
+      }
+      .delete-btn:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 05 — Removing Elements</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CONCEPT -->
+      <section class="panel concept">
+        <div class="panel-header">Concept</div>
+        <div class="panel-body">
+          <p>Elements can be removed from the page in several ways:</p>
+          <pre><code>// Modern — remove the element itself
+element.remove()
+
+// Classic — remove a child via the parent
+parent.removeChild(child)
+
+// Remove all children at once
+parent.innerHTML = ''
+
+// Loop and selectively remove
+const items = document.querySelectorAll('li')
+for (const item of items) {
+  if (item.textContent.includes('expired')) {
+    item.remove()
+  }
+}
+</code></pre>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge</div>
+        <div class="panel-body">
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> When creating each
+              <code>&lt;li&gt;</code> (via the Add button), also create a
+              <code>&lt;button&gt;</code> with class <code>delete-btn</code> and
+              text <code>✕</code> inside it. Clicking it should remove its
+              parent <code>&lt;li&gt;</code>.
+            </li>
+            <li>
+              <span class="task-num">2</span> Wire the
+              <strong>Clear All</strong> button to remove every
+              <code>&lt;li&gt;</code> from the list (set
+              <code>innerHTML</code> to empty string).
+            </li>
+            <li>
+              <span class="task-num">3</span> Wire the
+              <strong>Remove Keyword</strong> button to remove only the
+              <code>&lt;li&gt;</code> items whose text <em>contains</em> the
+              word typed in the filter input (case-insensitive).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Playground</div>
+        <div class="panel-body">
+          <div class="input-row">
+            <input type="text" id="item-input" placeholder="Add an item..." />
+            <button id="add-btn">Add Item</button>
+          </div>
+          <div class="toolbar">
+            <input
+              type="text"
+              id="filter-input"
+              placeholder="Keyword to remove..."
+            />
+            <button id="remove-keyword-btn">Remove Keyword</button>
+            <button id="clear-all-btn">Clear All</button>
+          </div>
+          <ul id="shopping-list"></ul>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            For Task 1, attach the delete button's click listener right when you
+            create it:
+            <code
+              >deleteBtn.addEventListener('click', () =&gt; li.remove())</code
+            >. For Task 3, use
+            <code>item.textContent.toLowerCase().includes(keyword)</code> and
+            call <code>item.remove()</code> inside the loop.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>const list         = document.getElementById('shopping-list')
+const input        = document.getElementById('item-input')
+const addBtn       = document.getElementById('add-btn')
+const clearAllBtn  = document.getElementById('clear-all-btn')
+const filterInput  = document.getElementById('filter-input')
+const removeKwBtn  = document.getElementById('remove-keyword-btn')
+
+function createItem(text) {
+  const li  = document.createElement('li')
+  const span = document.createElement('span')
+  span.textContent = text
+
+  // Task 1 — delete button
+  const deleteBtn = document.createElement('button')
+  deleteBtn.textContent = '✕'
+  deleteBtn.className = 'delete-btn'
+  deleteBtn.addEventListener('click', () => li.remove())
+
+  li.appendChild(span)
+  li.appendChild(deleteBtn)
+  list.appendChild(li)
+}
+
+addBtn.addEventListener('click', () => {
+  const text = input.value.trim()
+  if (!text) return
+  createItem(text)
+  input.value = ''
+  input.focus()
+})
+
+// Task 2 — clear all
+clearAllBtn.addEventListener('click', () => {
+  list.innerHTML = ''
+})
+
+// Task 3 — remove by keyword
+removeKwBtn.addEventListener('click', () => {
+  const kw = filterInput.value.trim().toLowerCase()
+  if (!kw) return
+  const items = list.querySelectorAll('li')
+  for (const item of items) {
+    if (item.textContent.toLowerCase().includes(kw)) item.remove()
+  }
+  filterInput.value = ''
+})
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem("dom-lab-progress") || "{}",
+        );
+        progress["05"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      if (saved["05"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>

@@ -1,0 +1,332 @@
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --primary: #4f6ef7;
+  --primary-light: #eef0fd;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--surface-2);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Lab header ────────────────────────────────────────── */
+.lab-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.lab-header a.back-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.lab-header a.back-link:hover {
+  text-decoration: underline;
+}
+.lab-header h1 {
+  font-size: 1.25rem;
+  flex: 1;
+}
+.badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+}
+
+/* ── Main layout ───────────────────────────────────────── */
+.lab-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Panels ────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.panel-header {
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+.panel-body {
+  padding: 1.25rem;
+}
+
+.concept .panel-header {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.challenge .panel-header {
+  background: #f0fdf4;
+  color: #166534;
+}
+.playground .panel-header {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+/* ── Code blocks ───────────────────────────────────────── */
+pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1rem;
+  font-size: 0.85rem;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+code {
+  font-family: "Cascadia Code", "Fira Code", "Courier New", monospace;
+}
+p > code,
+li > code {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+/* ── Challenge list ────────────────────────────────────── */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.task-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.task-num {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Collapsible hint / solution ───────────────────────── */
+details.hint,
+details.solution {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+details.hint > summary {
+  background: #fffbeb;
+  color: #92400e;
+}
+details.solution > summary {
+  background: #f0fdf4;
+  color: #166534;
+}
+details summary {
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+details summary::before {
+  content: "▶";
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+}
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+details .details-body {
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Mark complete button ──────────────────────────────── */
+.btn-complete {
+  display: block;
+  margin: 0.5rem auto 0;
+  padding: 0.6rem 1.5rem;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-complete:hover {
+  opacity: 0.85;
+}
+.btn-complete.done {
+  background: var(--text-muted);
+  cursor: default;
+}
+
+/* ── Hub styles ────────────────────────────────────────── */
+.hub-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+}
+.hub-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.hub-header p {
+  color: var(--text-muted);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+.lab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    box-shadow 0.2s,
+    transform 0.15s;
+  position: relative;
+}
+.lab-card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+.lab-card.completed {
+  border-color: var(--success);
+}
+.lab-card .checkmark {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: var(--success);
+  font-size: 1.1rem;
+  display: none;
+}
+.lab-card.completed .checkmark {
+  display: block;
+}
+.lab-card h2 {
+  font-size: 1rem;
+}
+.lab-card .lab-num {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.lab-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.tag {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  font-weight: 500;
+}
+.btn-start {
+  margin-top: 0.25rem;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+.btn-start:hover {
+  opacity: 0.88;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .lab-header {
+    padding: 0.75rem 1rem;
+  }
+  .lab-main {
+    padding: 1rem;
+  }
+}

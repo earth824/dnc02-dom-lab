@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 02 — Modifying Content & Style</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      .profile-card {
+        max-width: 320px;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--surface);
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+      .profile-card.dark-mode {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-color: #334155;
+      }
+      #avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+      }
+      #profile-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      #profile-bio {
+        font-size: 0.875rem;
+        text-align: center;
+        color: var(--text-muted);
+      }
+      .profile-card.dark-mode #profile-bio {
+        color: #94a3b8;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+      .btn-group button {
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .btn-group button:hover {
+        background: var(--primary-light);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 02 — Modifying Content &amp; Style</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CONCEPT -->
+      <section class="panel concept">
+        <div class="panel-header">Concept</div>
+        <div class="panel-body">
+          <p>
+            Once you have an element, you can change what it shows and how it
+            looks:
+          </p>
+          <pre><code>// Plain text — safe, escapes HTML characters
+el.textContent = 'Hello World'
+
+// HTML string — renders tags inside the element
+el.innerHTML = '&lt;strong&gt;Bold&lt;/strong&gt; text'
+
+// CSS classes
+el.classList.add('active')
+el.classList.remove('active')
+el.classList.toggle('active')   // adds if absent, removes if present
+el.classList.contains('active') // true / false
+
+// Inline styles (camelCase property names)
+el.style.color = 'royalblue'
+el.style.backgroundColor = '#f0f4ff'
+el.style.fontSize = '1.5rem'
+
+// HTML attributes
+el.setAttribute('src', 'photo.jpg')
+el.getAttribute('href')
+</code></pre>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge</div>
+        <div class="panel-body">
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> Select
+              <code>#profile-name</code> and set its <code>textContent</code> to
+              your own name.
+            </li>
+            <li>
+              <span class="task-num">2</span> Select
+              <code>#profile-bio</code> and set its <code>innerHTML</code> to a
+              sentence that includes a <code>&lt;strong&gt;</code> tag.
+            </li>
+            <li>
+              <span class="task-num">3</span> Add a click listener to the
+              "Toggle Dark Mode" button that calls
+              <code>classList.toggle('dark-mode')</code> on
+              <code>.profile-card</code>.
+            </li>
+            <li>
+              <span class="task-num">4</span> Add a click listener to the
+              "Change Avatar Color" button that sets <code>#avatar</code>'s
+              <code>style.background</code> to any color you like.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Playground</div>
+        <div
+          class="panel-body"
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+          "
+        >
+          <div class="profile-card" id="profile-card">
+            <div id="avatar">&#128100;</div>
+            <div id="profile-name">Student Name</div>
+            <div id="profile-bio">Your bio will appear here.</div>
+          </div>
+          <div class="btn-group">
+            <button id="btn-dark">Toggle Dark Mode</button>
+            <button id="btn-color">Change Avatar Color</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            For Task 3:
+            <code
+              >document.querySelector('.profile-card').classList.toggle('dark-mode')</code
+            >. For Task 4 you can use any valid CSS color string, e.g.
+            <code>'#f59e0b'</code> or <code>'tomato'</code>.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>// Task 1
+document.getElementById('profile-name').textContent = 'Ada Lovelace'
+
+// Task 2
+document.getElementById('profile-bio').innerHTML =
+  'Pioneered &lt;strong&gt;computer programming&lt;/strong&gt; in the 1840s.'
+
+// Task 3
+document.getElementById('btn-dark').addEventListener('click', () => {
+  document.querySelector('.profile-card').classList.toggle('dark-mode')
+})
+
+// Task 4
+document.getElementById('btn-color').addEventListener('click', () => {
+  document.getElementById('avatar').style.background = '#f59e0b'
+})
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem("dom-lab-progress") || "{}",
+        );
+        progress["02"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      if (saved["02"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>

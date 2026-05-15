@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 06 — Forms & Input</title>
+    <link rel="stylesheet" href="../styles/common.css" />
+    <style>
+      .signup-form {
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .field label {
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .field input {
+        padding: 0.55rem 0.75rem;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.95rem;
+      }
+      .field input:focus {
+        outline: 2px solid var(--primary);
+        border-color: transparent;
+      }
+      .field input.error {
+        border-color: var(--danger);
+      }
+      .field input.valid {
+        border-color: var(--success);
+      }
+      .field-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        min-height: 1rem;
+      }
+      .field-hint.error {
+        color: var(--danger);
+      }
+      .field-hint.valid {
+        color: var(--success);
+      }
+      .char-count {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        text-align: right;
+      }
+      #submit-btn {
+        margin-top: 0.25rem;
+        padding: 0.6rem 1.25rem;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #submit-btn:hover {
+        opacity: 0.88;
+      }
+      #success-banner {
+        display: none;
+        padding: 0.75rem 1rem;
+        background: #dcfce7;
+        border: 1px solid var(--success);
+        border-radius: var(--radius);
+        color: #166534;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lab-header">
+      <a class="back-link" href="../index.html">&#8592; Labs</a>
+      <h1>Lab 06 — Forms &amp; Input</h1>
+      <span class="badge">Beginner</span>
+    </header>
+
+    <main class="lab-main">
+      <!-- CONCEPT -->
+      <section class="panel concept">
+        <div class="panel-header">Concept</div>
+        <div class="panel-body">
+          <p>
+            Forms are how users send data. JavaScript lets you intercept them,
+            read their values, and give live feedback:
+          </p>
+          <pre><code>// Read the current value of an input
+const val = inputEl.value
+
+// 'input' event — fires on every keystroke
+inputEl.addEventListener('input', (e) => {
+  console.log(e.target.value)
+})
+
+// 'submit' event — fires when the form is submitted
+// preventDefault() stops the page from reloading
+form.addEventListener('submit', (e) => {
+  e.preventDefault()
+  console.log('Form submitted!')
+})
+
+// Reset a form
+form.reset()
+
+// Give focus to an element
+inputEl.focus()
+</code></pre>
+        </div>
+      </section>
+
+      <!-- CHALLENGE -->
+      <section class="panel challenge">
+        <div class="panel-header">Challenge</div>
+        <div class="panel-body">
+          <ul class="task-list">
+            <li>
+              <span class="task-num">1</span> Add an <code>input</code> listener
+              to <code>#name-input</code>. As the user types, update
+              <code>#name-count</code> to show <code>"X / 30 characters"</code>.
+            </li>
+            <li>
+              <span class="task-num">2</span> Add an <code>input</code> listener
+              to <code>#email-input</code>. If the value does not contain
+              <code>@</code>, show an error message in
+              <code>#email-hint</code> and add class <code>error</code> to the
+              input. Clear the error once it contains <code>@</code>.
+            </li>
+            <li>
+              <span class="task-num">3</span> Add an <code>input</code> listener
+              to <code>#password-input</code>. If the password is shorter than 8
+              characters show an error; if 8+ show a "Strong password" success
+              message.
+            </li>
+            <li>
+              <span class="task-num">4</span> Add a <code>submit</code> listener
+              on <code>#signup-form</code>. Call <code>preventDefault()</code>.
+              If all three fields are valid, show
+              <code>#success-banner</code> and reset the form. If not, keep the
+              errors visible.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PLAYGROUND -->
+      <section class="panel playground">
+        <div class="panel-header">Playground</div>
+        <div class="panel-body">
+          <div id="success-banner">Account created successfully!</div>
+          <form class="signup-form" id="signup-form">
+            <div class="field">
+              <label for="name-input">Full Name</label>
+              <input
+                type="text"
+                id="name-input"
+                placeholder="Jane Doe"
+                maxlength="30"
+              />
+              <div class="char-count">
+                <span id="name-count">0 / 30 characters</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email-input">Email</label>
+              <input
+                type="text"
+                id="email-input"
+                placeholder="jane@example.com"
+              />
+              <div class="field-hint" id="email-hint"></div>
+            </div>
+            <div class="field">
+              <label for="password-input">Password</label>
+              <input
+                type="password"
+                id="password-input"
+                placeholder="At least 8 characters"
+              />
+              <div class="field-hint" id="password-hint"></div>
+            </div>
+            <button type="submit" id="submit-btn">Create Account</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- HINT -->
+      <details class="hint">
+        <summary>Hint</summary>
+        <div class="details-body">
+          <p>
+            For Task 4, check validity by looking at whether the error/hint
+            elements have the class <code>error</code> — or store boolean flags.
+            Remember: <code>form.reset()</code> clears all fields but won't
+            remove your custom hint text — clear those manually too.
+          </p>
+        </div>
+      </details>
+
+      <!-- SOLUTION -->
+      <details class="solution">
+        <summary>Show Solution</summary>
+        <div class="details-body">
+          <pre><code>const form          = document.getElementById('signup-form')
+const nameInput     = document.getElementById('name-input')
+const nameCount     = document.getElementById('name-count')
+const emailInput    = document.getElementById('email-input')
+const emailHint     = document.getElementById('email-hint')
+const passwordInput = document.getElementById('password-input')
+const passwordHint  = document.getElementById('password-hint')
+const successBanner = document.getElementById('success-banner')
+
+// Task 1 — character count
+nameInput.addEventListener('input', () => {
+  nameCount.textContent = nameInput.value.length + ' / 30 characters'
+})
+
+// Task 2 — email validation
+emailInput.addEventListener('input', () => {
+  if (!emailInput.value.includes('@')) {
+    emailInput.classList.add('error')
+    emailInput.classList.remove('valid')
+    emailHint.textContent = 'Please enter a valid email address.'
+    emailHint.className = 'field-hint error'
+  } else {
+    emailInput.classList.remove('error')
+    emailInput.classList.add('valid')
+    emailHint.textContent = 'Looks good!'
+    emailHint.className = 'field-hint valid'
+  }
+})
+
+// Task 3 — password validation
+passwordInput.addEventListener('input', () => {
+  if (passwordInput.value.length &lt; 8) {
+    passwordInput.classList.add('error')
+    passwordInput.classList.remove('valid')
+    passwordHint.textContent = 'Password must be at least 8 characters.'
+    passwordHint.className = 'field-hint error'
+  } else {
+    passwordInput.classList.remove('error')
+    passwordInput.classList.add('valid')
+    passwordHint.textContent = 'Strong password!'
+    passwordHint.className = 'field-hint valid'
+  }
+})
+
+// Task 4 — submit
+form.addEventListener('submit', (e) => {
+  e.preventDefault()
+  const emailOk    = emailInput.classList.contains('valid')
+  const passwordOk = passwordInput.classList.contains('valid')
+  const nameOk     = nameInput.value.trim().length > 0
+
+  if (emailOk && passwordOk && nameOk) {
+    successBanner.style.display = 'block'
+    form.reset()
+    nameCount.textContent = '0 / 30 characters'
+    emailHint.textContent = ''
+    emailHint.className = 'field-hint'
+    passwordHint.textContent = ''
+    passwordHint.className = 'field-hint'
+    emailInput.className = ''
+    passwordInput.className = ''
+  }
+})
+</code></pre>
+        </div>
+      </details>
+
+      <button class="btn-complete" id="btn-complete" onclick="markComplete()">
+        Mark as Complete
+      </button>
+    </main>
+
+    <script>
+      function markComplete() {
+        const progress = JSON.parse(
+          localStorage.getItem("dom-lab-progress") || "{}",
+        );
+        progress["06"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+      const saved = JSON.parse(
+        localStorage.getItem("dom-lab-progress") || "{}",
+      );
+      if (saved["06"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
+        btn.disabled = true;
+      }
+    </script>
+    <script src="starter.js"></script>
+  </body>
+</html>
