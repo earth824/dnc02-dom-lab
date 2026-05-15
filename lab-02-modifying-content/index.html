@@ -174,30 +174,6 @@ el.getAttribute('href')
         </div>
       </details>
 
-      <!-- SOLUTION -->
-      <details class="solution">
-        <summary>Show Solution</summary>
-        <div class="details-body">
-          <pre><code>// Task 1
-document.getElementById('profile-name').textContent = 'Ada Lovelace'
-
-// Task 2
-document.getElementById('profile-bio').innerHTML =
-  'Pioneered &lt;strong&gt;computer programming&lt;/strong&gt; in the 1840s.'
-
-// Task 3
-document.getElementById('btn-dark').addEventListener('click', () => {
-  document.querySelector('.profile-card').classList.toggle('dark-mode')
-})
-
-// Task 4
-document.getElementById('btn-color').addEventListener('click', () => {
-  document.getElementById('avatar').style.background = '#f59e0b'
-})
-</code></pre>
-        </div>
-      </details>
-
       <button class="btn-complete" id="btn-complete" onclick="markComplete()">
         Mark as Complete
       </button>

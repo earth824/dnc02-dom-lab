@@ -156,41 +156,6 @@ el.insertAdjacentElement('afterend', newEl)
         </div>
       </details>
 
-      <!-- SOLUTION -->
-      <details class="solution">
-        <summary>Show Solution</summary>
-        <div class="details-body">
-          <pre><code>const list  = document.getElementById('shopping-list')
-const input = document.getElementById('item-input')
-const btn   = document.getElementById('add-btn')
-
-// Task 1 — add Milk on load
-const milkItem = document.createElement('li')
-milkItem.textContent = '🥛 Milk'
-list.appendChild(milkItem)
-
-// Task 4 — prepend pinned item
-const pinned = document.createElement('li')
-pinned.textContent = '📌 Always buy eggs'
-pinned.classList.add('pinned')
-list.prepend(pinned)
-
-// Tasks 2 & 3 — add from input
-btn.addEventListener('click', () => {
-  const text = input.value.trim()
-  if (!text) return
-
-  const li = document.createElement('li')
-  li.textContent = text
-  list.appendChild(li)
-
-  input.value = ''
-  input.focus()
-})
-</code></pre>
-        </div>
-      </details>
-
       <button class="btn-complete" id="btn-complete" onclick="markComplete()">
         Mark as Complete
       </button>
