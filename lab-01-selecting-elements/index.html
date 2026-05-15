@@ -172,22 +172,22 @@ const child = el.querySelector('p')
     <script>
       function markComplete() {
         const progress = JSON.parse(
-          localStorage.getItem('dom-lab-progress') || '{}'
+          localStorage.getItem("dom-lab-progress") || "{}",
         );
-        progress['01'] = true;
-        localStorage.setItem('dom-lab-progress', JSON.stringify(progress));
-        const btn = document.getElementById('btn-complete');
-        btn.textContent = '✓ Completed';
-        btn.classList.add('done');
+        progress["01"] = true;
+        localStorage.setItem("dom-lab-progress", JSON.stringify(progress));
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
         btn.disabled = true;
       }
       const saved = JSON.parse(
-        localStorage.getItem('dom-lab-progress') || '{}'
+        localStorage.getItem("dom-lab-progress") || "{}",
       );
-      if (saved['01']) {
-        const btn = document.getElementById('btn-complete');
-        btn.textContent = '✓ Completed';
-        btn.classList.add('done');
+      if (saved["01"]) {
+        const btn = document.getElementById("btn-complete");
+        btn.textContent = "✓ Completed";
+        btn.classList.add("done");
         btn.disabled = true;
       }
     </script>
